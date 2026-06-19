@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mathématiques CE2 — Exercices interactifs</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f7f5f0;
+    --rule: #e3ddd0;
+    --accent: #c0392b;
+    --accent-light: #fdf0ef;
+    --blue: #2471a3;
+    --blue-light: #eaf3fb;
+    --green: #1e8449;
+    --green-light: #e8f8ee;
+    --purple: #7d3c98;
+    --purple-light: #f4eafd;
+    --orange: #d35400;
+    --orange-light: #fef0e6;
+    --teal: #148f77;
+    --teal-light: #e4f7f3;
+    --navy: #1a3a5c;
+    --navy-light: #e8eef5;
+    --olive: #5d6d12;
+    --olive-light: #f4f6e2;
+    --ok: #1e8449;
+    --ok-bg: #e8f8ee;
+    --err: #c0392b;
+    --err-bg: #fdf0ef;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .page-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 22px 24px 20px;
+    border-bottom: 4px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .page-header h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 21px;
+    font-weight: 600;
+  }
+
+  .progress-pill {
+    background: rgba(255,255,255,.12);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .progress-bar-track {
+    height: 5px;
+    background: rgba(255,255,255,.15);
+    border-radius: 3px;
+    margin-top: 14px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    width: 0%;
+    transition: width .35s ease;
+  }
+
+  .wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 22px 18px 80px;
+  }
+
+  .section {
+    margin-bottom: 26px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .section-body { padding: 18px; }
+
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 25px; height: 25px; border-radius: 50%;
+    font-size: 11.5px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+
+  .s-mult  .section-header { background: var(--accent-light); color: var(--accent); border-left: 4px solid var(--accent); }
+  .s-mult  .badge { background: var(--accent); }
+  .s-perim .section-header { background: var(--blue-light); color: var(--blue); border-left: 4px solid var(--blue); }
+  .s-perim .badge { background: var(--blue); }
+  .s-angle .section-header { background: var(--green-light); color: var(--green); border-left: 4px solid var(--green); }
+  .s-angle .badge { background: var(--green); }
+  .s-para  .section-header { background: var(--purple-light); color: var(--purple); border-left: 4px solid var(--purple); }
+  .s-para  .badge { background: var(--purple); }
+  .s-solid .section-header { background: var(--orange-light); color: var(--orange); border-left: 4px solid var(--orange); }
+  .s-solid .badge { background: var(--orange); }
+  .s-sym   .section-header { background: var(--teal-light); color: var(--teal); border-left: 4px solid var(--teal); }
+  .s-sym   .badge { background: var(--teal); }
+  .s-frac  .section-header { background: var(--navy-light); color: var(--navy); border-left: 4px solid var(--navy); }
+  .s-frac  .badge { background: var(--navy); }
+  .s-dur   .section-header { background: var(--olive-light); color: var(--olive); border-left: 4px solid var(--olive); }
+  .s-dur   .badge { background: var(--olive); }
+
+  .question {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .question:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .q-text {
+    font-size: 15.5px;
+    margin-bottom: 10px;
+  }
+
+  .q-text strong { font-weight: 600; }
+
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    font-family: 'Source Serif 4', serif; font-size: 16px; line-height: 1.1;
+    vertical-align: middle; margin: 0 2px;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px; }
+  .frac .den { padding: 0 4px; }
+
+  .answer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .answer-input {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1.5px solid #ccc;
+    border-radius: 7px;
+    width: 110px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color .15s, background .15s;
+  }
+
+  .answer-input:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+
+  .answer-input.correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-weight: 600;
+  }
+
+  .answer-input.incorrect {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+    font-weight: 600;
+  }
+
+  .answer-input.wide { width: 220px; }
+  .answer-unit { font-size: 14px; color: #777; }
+
+  .feedback-icon {
+    font-size: 17px;
+    width: 22px;
+    text-align: center;
+  }
+
+  .feedback-msg {
+    font-size: 12.5px;
+    color: var(--err);
+    margin-top: 4px;
+    display: none;
+  }
+
+  .question.checked.is-incorrect .feedback-msg { display: block; }
+
+  svg { display: block; }
+
+  .figure-wrap { margin: 10px 0; }
+
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 13px; }
+  th { background: var(--paper); padding: 6px 8px; text-align: left; border: 1px solid var(--rule); font-weight: 600; font-size: 12px; }
+  td { padding: 5px 6px; border: 1px solid var(--rule); }
+  td input { width: 100%; min-width: 36px; padding: 5px 4px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; font-family: 'Sora', sans-serif; }
+  td input.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  td input.incorrect { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+
+  .multi-blank-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 4px 0;
+  }
+
+  .footer-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--rule);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 -2px 10px rgba(0,0,0,.06);
+    z-index: 20;
+  }
+
+  .btn-check {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 38px;
+    font-size: 15.5px;
+    font-weight: 600;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    max-width: 420px;
+    transition: opacity .15s, transform .1s;
+  }
+
+  .btn-check:active { transform: scale(0.98); }
+  .btn-check:disabled { opacity: .5; }
+
+  /* Results overlay */
+  .results-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,46,0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  .results-overlay.show { display: flex; }
+
+  .results-card {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 480px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 28px 26px;
+  }
+
+  .results-score {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .results-score .big-num {
+    font-family: 'Source Serif 4', serif;
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .results-score .big-num span { font-size: 26px; color: #999; }
+
+  .results-score .label { font-size: 13px; color: #888; margin-top: 4px; }
+
+  .results-bar-track {
+    height: 10px;
+    background: var(--paper);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 14px 0 20px;
+  }
+
+  .results-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+  }
+
+  .by-theme {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+
+  .theme-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+
+  .theme-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .theme-name { flex: 1; }
+  .theme-score { font-weight: 600; color: #888; font-variant-numeric: tabular-nums; }
+
+  .errors-list {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+
+  .errors-list h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #999;
+    margin-bottom: 10px;
+  }
+
+  .error-item {
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .error-item:last-child { border-bottom: none; }
+
+  .error-item .q { color: #555; }
+  .error-item .given { color: var(--err); }
+  .error-item .right { color: var(--ok); font-weight: 600; }
+
+  .no-errors {
+    text-align: center;
+    color: var(--ok);
+    font-size: 14px;
+    padding: 10px 0;
+  }
+
+  .history-section {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    margin-top: 18px;
+  }
+
+  .history-section h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #999;
+    margin-bottom: 6px;
+  }
+
+  .history-summary {
+    font-size: 12.5px;
+    color: #888;
+    margin-bottom: 10px;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+  }
+
+  .history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 7px 2px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .history-row:last-child { border-bottom: none; }
+
+  .history-date { color: #555; }
+
+  .history-latest {
+    font-size: 10px;
+    background: var(--ink);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+
+  .history-score {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-clear-history {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 12px;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 4px 0;
+  }
+
+  .results-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .btn-secondary {
+    flex: 1;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  .shake { animation: shake .3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shake { animation: none; }
+    .progress-bar-fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-row">
+    <h1>Mathématiques CE2</h1>
+    <div class="progress-pill" id="progressPill">0 / 24 répondu</div>
+  </div>
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBar"></div></div>
+</div>
+
+<div class="wrapper" id="quizWrapper">
+
+  <!-- 1. MULTIPLICATION -->
+  <div class="section s-mult">
+    <div class="section-header"><span class="badge">1</span>Multiplication</div>
+    <div class="section-body">
+
+      <div class="question" data-id="m1" data-theme="Multiplication" data-answer="204">
+        <div class="q-text">34 × 6 = </div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="m1">
+          <span class="feedback-icon" data-icon="m1"></span>
+        </div>
+        <div class="feedback-msg" data-msg="m1">La bonne réponse était 204.</div>
+      </div>
+
+      <div class="question" data-id="m2" data-theme="Multiplication" data-answer="456">
+        <div class="q-text">57 × 8 = </div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="m2">
+          <span class="feedback-icon" data-icon="m2"></span>
+        </div>
+        <div class="feedback-msg" data-msg="m2">La bonne réponse était 456.</div>
+      </div>
+
+      <div class="question" data-id="m3" data-theme="Multiplication" data-answer="192">
+        <div class="q-text">Une caisse contient 24 bouteilles. Un magasin commande 8 caisses. Combien de bouteilles cela représente-t-il ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="m3">
+          <span class="answer-unit">bouteilles</span>
+          <span class="feedback-icon" data-icon="m3"></span>
+        </div>
+        <div class="feedback-msg" data-msg="m3">La bonne réponse était 192 (24 × 8).</div>
+      </div>
+
+      <div class="question" data-id="m4" data-theme="Multiplication" data-answer="9">
+        <div class="q-text">Trouve le nombre manquant : ___ × 7 = 63</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="m4">
+          <span class="feedback-icon" data-icon="m4"></span>
+        </div>
+        <div class="feedback-msg" data-msg="m4">La bonne réponse était 9 (9 × 7 = 63).</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. PÉRIMÈTRE -->
+  <div class="section s-perim">
+    <div class="section-header"><span class="badge">2</span>Calcul de périmètre</div>
+    <div class="section-body">
+
+      <div class="question" data-id="p1" data-theme="Périmètre" data-answer="20">
+        <div class="q-text">
+          <div class="figure-wrap">
+            <svg width="90" height="90" viewBox="0 0 90 90">
+              <rect x="10" y="10" width="70" height="70" fill="none" stroke="#2471a3" stroke-width="2"/>
+              <text x="45" y="86" text-anchor="middle" font-size="12" fill="#2471a3">5 cm</text>
+            </svg>
+          </div>
+          Quel est le périmètre de ce carré de côté 5 cm ?
+        </div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="p1">
+          <span class="answer-unit">cm</span>
+          <span class="feedback-icon" data-icon="p1"></span>
+        </div>
+        <div class="feedback-msg" data-msg="p1">La bonne réponse était 20 cm (5 × 4).</div>
+      </div>
+
+      <div class="question" data-id="p2" data-theme="Périmètre" data-answer="22">
+        <div class="q-text">
+          <div class="figure-wrap">
+            <svg width="120" height="80" viewBox="0 0 120 80">
+              <rect x="10" y="10" width="100" height="55" fill="none" stroke="#2471a3" stroke-width="2"/>
+              <text x="60" y="78" text-anchor="middle" font-size="12" fill="#2471a3">8 cm</text>
+              <text x="5" y="40" text-anchor="middle" font-size="12" fill="#2471a3" transform="rotate(-90,5,40)">3 cm</text>
+            </svg>
+          </div>
+          Quel est le périmètre de ce rectangle (longueur 8 cm, largeur 3 cm) ?
+        </div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="p2">
+          <span class="answer-unit">cm</span>
+          <span class="feedback-icon" data-icon="p2"></span>
+        </div>
+        <div class="feedback-msg" data-msg="p2">La bonne réponse était 22 cm ((8 + 3) × 2).</div>
+      </div>
+
+      <div class="question" data-id="p3" data-theme="Périmètre" data-answer="7">
+        <div class="q-text">Un rectangle a un périmètre de 36 cm. Sa longueur est de 11 cm. Quelle est sa largeur ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="p3">
+          <span class="answer-unit">cm</span>
+          <span class="feedback-icon" data-icon="p3"></span>
+        </div>
+        <div class="feedback-msg" data-msg="p3">La bonne réponse était 7 cm (36 ÷ 2 = 18, puis 18 − 11 = 7).</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. ANGLE DROIT -->
+  <div class="section s-angle">
+    <div class="section-header"><span class="badge">3</span>Angle droit</div>
+    <div class="section-body">
+
+      <div class="question" data-id="a1" data-theme="Angle droit" data-answer="droit">
+        <div class="q-text">
+          <div class="figure-wrap">
+            <svg width="90" height="75" viewBox="0 0 90 75">
+              <line x1="12" y1="65" x2="78" y2="65" stroke="#333" stroke-width="2"/>
+              <line x1="12" y1="65" x2="12" y2="10" stroke="#333" stroke-width="2"/>
+              <polyline points="12,50 24,50 24,65" fill="none" stroke="#1e8449" stroke-width="1.5"/>
+            </svg>
+          </div>
+          Cet angle est-il droit, aigu ou obtus ?
+        </div>
+        <div class="answer-row">
+          <input type="text" class="answer-input wide" data-qid="a1" placeholder="droit / aigu / obtus">
+          <span class="feedback-icon" data-icon="a1"></span>
+        </div>
+        <div class="feedback-msg" data-msg="a1">La bonne réponse était : droit.</div>
+      </div>
+
+      <div class="question" data-id="a2" data-theme="Angle droit" data-answer="obtus">
+        <div class="q-text">
+          <div class="figure-wrap">
+            <svg width="100" height="75" viewBox="0 0 100 75">
+              <line x1="12" y1="60" x2="90" y2="60" stroke="#333" stroke-width="2"/>
+              <line x1="12" y1="60" x2="80" y2="20" stroke="#333" stroke-width="2"/>
+            </svg>
+          </div>
+          Cet angle est-il droit, aigu ou obtus ?
+        </div>
+        <div class="answer-row">
+          <input type="text" class="answer-input wide" data-qid="a2" placeholder="droit / aigu / obtus">
+          <span class="feedback-icon" data-icon="a2"></span>
+        </div>
+        <div class="feedback-msg" data-msg="a2">La bonne réponse était : obtus (plus grand qu'un angle droit).</div>
+      </div>
+
+      <div class="question" data-id="a3" data-theme="Angle droit" data-answer="4">
+        <div class="q-text">Un rectangle possède combien d'angles droits ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="a3">
+          <span class="feedback-icon" data-icon="a3"></span>
+        </div>
+        <div class="feedback-msg" data-msg="a3">La bonne réponse était 4.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. DROITES PARALLÈLES -->
+  <div class="section s-para">
+    <div class="section-header"><span class="badge">4</span>Droites parallèles</div>
+    <div class="section-body">
+
+      <div class="question" data-id="dp1" data-theme="Droites parallèles" data-answer="oui">
+        <div class="q-text">
+          <div class="figure-wrap">
+            <svg width="160" height="70" viewBox="0 0 160 70">
+              <line x1="10" y1="20" x2="150" y2="20" stroke="#333" stroke-width="1.5"/>
+              <line x1="10" y1="50" x2="150" y2="50" stroke="#333" stroke-width="1.5"/>
+            </svg>
+          </div>
+          Ces deux droites sont-elles parallèles ? (oui / non)
+        </div>
+        <div class="answer-row">
+          <input type="text" class="answer-input wide" data-qid="dp1" placeholder="oui / non">
+          <span class="feedback-icon" data-icon="dp1"></span>
+        </div>
+        <div class="feedback-msg" data-msg="dp1">La bonne réponse était : oui, elles ne se croisent jamais.</div>
+      </div>
+
+      <div class="question" data-id="dp2" data-theme="Droites parallèles" data-answer="non">
+        <div class="q-text">
+          <div class="figure-wrap">
+            <svg width="120" height="80" viewBox="0 0 120 80">
+              <line x1="20" y1="10" x2="100" y2="70" stroke="#333" stroke-width="1.5"/>
+              <line x1="20" y1="70" x2="100" y2="10" stroke="#333" stroke-width="1.5"/>
+            </svg>
+          </div>
+          Ces deux droites sont-elles parallèles ? (oui / non)
+        </div>
+        <div class="answer-row">
+          <input type="text" class="answer-input wide" data-qid="dp2" placeholder="oui / non">
+          <span class="feedback-icon" data-icon="dp2"></span>
+        </div>
+        <div class="feedback-msg" data-msg="dp2">La bonne réponse était : non, elles se croisent.</div>
+      </div>
+
+      <div class="question" data-id="dp3" data-theme="Droites parallèles" data-answer="2">
+        <div class="q-text">Dans un rectangle, combien de paires de côtés parallèles y a-t-il ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="dp3">
+          <span class="feedback-icon" data-icon="dp3"></span>
+        </div>
+        <div class="feedback-msg" data-msg="dp3">La bonne réponse était 2 (les côtés opposés deux à deux).</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5. SOLIDES -->
+  <div class="section s-solid">
+    <div class="section-header"><span class="badge">5</span>Solides</div>
+    <div class="section-body">
+
+      <div class="question" data-id="so1" data-theme="Solides" data-answer="cube">
+        <div class="q-text">Je suis un solide : j'ai 6 faces, toutes des carrés identiques, et tous mes angles sont droits. Qui suis-je ?</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input wide" data-qid="so1">
+          <span class="feedback-icon" data-icon="so1"></span>
+        </div>
+        <div class="feedback-msg" data-msg="so1">La bonne réponse était : cube.</div>
+      </div>
+
+      <div class="question" data-id="so2" data-theme="Solides" data-answer="6">
+        <div class="q-text">Combien de faces a un cube ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="so2">
+          <span class="feedback-icon" data-icon="so2"></span>
+        </div>
+        <div class="feedback-msg" data-msg="so2">La bonne réponse était 6.</div>
+      </div>
+
+      <div class="question" data-id="so3" data-theme="Solides" data-answer="8">
+        <div class="q-text">Combien de sommets a un cube ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="so3">
+          <span class="feedback-icon" data-icon="so3"></span>
+        </div>
+        <div class="feedback-msg" data-msg="so3">La bonne réponse était 8.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 6. SYMÉTRIE -->
+  <div class="section s-sym">
+    <div class="section-header"><span class="badge">6</span>Symétrie</div>
+    <div class="section-body">
+
+      <div class="question" data-id="sy1" data-theme="Symétrie" data-answer="4">
+        <div class="q-text">Combien d'axes de symétrie possède un carré ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="sy1">
+          <span class="feedback-icon" data-icon="sy1"></span>
+        </div>
+        <div class="feedback-msg" data-msg="sy1">La bonne réponse était 4.</div>
+      </div>
+
+      <div class="question" data-id="sy2" data-theme="Symétrie" data-answer="2">
+        <div class="q-text">Combien d'axes de symétrie possède un rectangle (non carré) ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="sy2">
+          <span class="feedback-icon" data-icon="sy2"></span>
+        </div>
+        <div class="feedback-msg" data-msg="sy2">La bonne réponse était 2.</div>
+      </div>
+
+      <div class="question" data-id="sy3" data-theme="Symétrie" data-answer="oui">
+        <div class="q-text">La lettre <strong style="font-family:'Source Serif 4',serif;font-size:20px;">A</strong> a-t-elle un axe de symétrie ? (oui / non)</div>
+        <div class="answer-row">
+          <input type="text" class="answer-input wide" data-qid="sy3" placeholder="oui / non">
+          <span class="feedback-icon" data-icon="sy3"></span>
+        </div>
+        <div class="feedback-msg" data-msg="sy3">La bonne réponse était : oui (axe vertical au milieu).</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 7. FRACTIONS -->
+  <div class="section s-frac">
+    <div class="section-header"><span class="badge">7</span>Fractions simples</div>
+    <div class="section-body">
+
+      <div class="question" data-id="f1" data-theme="Fractions" data-answer=">">
+        <div class="q-text">
+          Compare avec &lt;, &gt; ou = :<br>
+          <span class="frac"><span class="num">3</span><span class="den">4</span></span>
+          <span style="margin:0 4px;">___</span>
+          <span class="frac"><span class="num">1</span><span class="den">4</span></span>
+        </div>
+        <div class="answer-row">
+          <input type="text" class="answer-input" data-qid="f1" placeholder="< > =" style="width:70px;text-align:center;">
+          <span class="feedback-icon" data-icon="f1"></span>
+        </div>
+        <div class="feedback-msg" data-msg="f1">La bonne réponse était : &gt; (3/4 est plus grand que 1/4).</div>
+      </div>
+
+      <div class="question" data-id="f2" data-theme="Fractions" data-answer="3">
+        <div class="q-text">
+          Une pizza est coupée en 8 parts égales. Léa mange
+          <span class="frac"><span class="num">3</span><span class="den">8</span></span>
+          de la pizza et Tom en mange
+          <span class="frac"><span class="num">2</span><span class="den">8</span></span>.
+          Combien de parts reste-t-il (sur 8) ?
+        </div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="f2">
+          <span class="answer-unit">parts sur 8</span>
+          <span class="feedback-icon" data-icon="f2"></span>
+        </div>
+        <div class="feedback-msg" data-msg="f2">La bonne réponse était 3 (8 − 3 − 2 = 3).</div>
+      </div>
+
+      <div class="question" data-id="f3" data-theme="Fractions" data-answer="45">
+        <div class="q-text">3 quarts d'heure, c'est combien de minutes ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="f3">
+          <span class="answer-unit">minutes</span>
+          <span class="feedback-icon" data-icon="f3"></span>
+        </div>
+        <div class="feedback-msg" data-msg="f3">La bonne réponse était 45 minutes.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 8. DURÉES -->
+  <div class="section s-dur">
+    <div class="section-header"><span class="badge">8</span>Les durées</div>
+    <div class="section-body">
+
+      <div class="question" data-id="d1" data-theme="Durées" data-answer="150">
+        <div class="q-text">2 h 30 min, ça fait combien de minutes ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="d1">
+          <span class="answer-unit">minutes</span>
+          <span class="feedback-icon" data-icon="d1"></span>
+        </div>
+        <div class="feedback-msg" data-msg="d1">La bonne réponse était 150 minutes.</div>
+      </div>
+
+      <div class="question" data-id="d2" data-theme="Durées" data-answer="1h45">
+        <div class="q-text">Le film commence à 14h15 et se termine à 16h00. Combien de temps dure-t-il ? <span style="color:#999;font-size:12px;">(exemple de format : 1h45)</span></div>
+        <div class="answer-row">
+          <input type="text" class="answer-input wide" data-qid="d2" placeholder="ex : 1h45">
+          <span class="feedback-icon" data-icon="d2"></span>
+        </div>
+        <div class="feedback-msg" data-msg="d2">La bonne réponse était : 1h45 (1 heure 45 minutes).</div>
+      </div>
+
+      <div class="question" data-id="d3" data-theme="Durées" data-answer="7">
+        <div class="q-text">Une journée compte combien d'heures ?</div>
+        <div class="answer-row">
+          <input type="text" inputmode="numeric" class="answer-input" data-qid="d3" placeholder="">
+          <span class="feedback-icon" data-icon="d3"></span>
+        </div>
+        <div class="feedback-msg" data-msg="d3">La bonne réponse était 24 heures.</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-bar">
+  <button class="btn-check" id="checkBtn">Vérifier mes réponses</button>
+</div>
+
+<div class="results-overlay" id="resultsOverlay">
+  <div class="results-card">
+    <div class="results-score">
+      <div class="big-num" id="scoreNum">0<span id="scoreTotal"> / 24</span></div>
+      <div class="label" id="scoreLabel">bonnes réponses</div>
+    </div>
+    <div class="results-bar-track"><div class="results-bar-fill" id="resultsBarFill"></div></div>
+
+    <div class="by-theme" id="byTheme"></div>
+
+    <div class="errors-list" id="errorsList">
+      <h3>Détail</h3>
+      <div id="errorsContent"></div>
+    </div>
+
+    <div class="history-section" id="historySection" style="display:none;">
+      <h3>Historique des sessions</h3>
+      <div class="history-summary" id="historySummary"></div>
+      <div class="history-list" id="historyList"></div>
+      <button class="btn-clear-history" id="clearHistoryBtn">Effacer l'historique</button>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn-secondary" id="closeResultsBtn">Revoir mes réponses</button>
+      <button class="btn-secondary" id="retryBtn">Recommencer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const themeColors = {
+    'Multiplication': '#c0392b',
+    'Périmètre': '#2471a3',
+    'Angle droit': '#1e8449',
+    'Droites parallèles': '#7d3c98',
+    'Solides': '#d35400',
+    'Symétrie': '#148f77',
+    'Fractions': '#1a3a5c',
+    'Durées': '#5d6d12'
+  };
+
+  const questions = Array.from(document.querySelectorAll('.question'));
+  const total = questions.length;
+
+  function normalize(raw) {
+    if (raw === null || raw === undefined) return '';
+    let s = String(raw).trim().toLowerCase();
+    s = s.replace(/\s+/g, '');
+    s = s.replace(',', '.');
+    // normalize duration formats: "1h 45", "1 h 45 min", "1h45min" -> "1h45"
+    s = s.replace(/heures?/g, 'h').replace(/minutes?|mins?/g, '');
+    s = s.replace(/h0*(\d)/, 'h$1'); // strip leading zero in minutes part if any weirdness
+    // strip trailing "h" with no minutes meaning "Xh" stays as is
+    return s;
+  }
+
+  function checkAnswer(q) {
+    const id = q.dataset.id;
+    const expected = normalize(q.dataset.answer);
+    const input = q.querySelector('.answer-input');
+    const given = normalize(input.value);
+    if (given === '') return null; // unanswered
+    return given === expected;
+  }
+
+  function updateProgress() {
+    let answered = 0;
+    questions.forEach(q => {
+      const input = q.querySelector('.answer-input');
+      if (input.value.trim() !== '') answered++;
+    });
+    document.getElementById('progressPill').textContent = answered + ' / ' + total + ' répondu' + (answered > 1 ? 'es' : '');
+    document.getElementById('progressBar').style.width = (answered / total * 100) + '%';
+  }
+
+  questions.forEach(q => {
+    const input = q.querySelector('.answer-input');
+    input.addEventListener('input', () => {
+      // clear stale validation state while typing
+      input.classList.remove('correct', 'incorrect');
+      q.classList.remove('checked', 'is-incorrect');
+      updateProgress();
+    });
+  });
+
+  updateProgress();
+
+  function runCheck() {
+    let correctCount = 0;
+    let answeredCount = 0;
+    const results = []; // {id, theme, ok, given, expected, text}
+
+    questions.forEach(q => {
+      const input = q.querySelector('.answer-input');
+      const icon = q.querySelector('[data-icon="' + q.dataset.id + '"]');
+      const msg = q.querySelector('[data-msg="' + q.dataset.id + '"]');
+      const given = input.value.trim();
+      const theme = q.dataset.theme;
+
+      q.classList.add('checked');
+
+      if (given === '') {
+        input.classList.remove('correct', 'incorrect');
+        if (icon) icon.textContent = '';
+        q.classList.remove('is-incorrect');
+        results.push({ id: q.dataset.id, theme: theme, ok: false, unanswered: true, given: '(vide)', text: q.querySelector('.q-text').textContent.trim() });
+        return;
+      }
+
+      answeredCount++;
+      const ok = checkAnswer(q);
+      if (ok) {
+        correctCount++;
+        input.classList.add('correct');
+        input.classList.remove('incorrect');
+        if (icon) icon.textContent = '✓';
+        q.classList.remove('is-incorrect');
+      } else {
+        input.classList.add('incorrect');
+        input.classList.remove('correct');
+        if (icon) icon.textContent = '✕';
+        q.classList.add('is-incorrect');
+        input.parentElement.classList.add('shake');
+        setTimeout(() => input.parentElement.classList.remove('shake'), 350);
+      }
+      results.push({
+        id: q.dataset.id, theme: theme, ok: ok, given: given,
+        expected: q.dataset.answer,
+        text: q.querySelector('.q-text').textContent.trim()
+      });
+    });
+
+    showResults(correctCount, results);
+    saveAttempt(correctCount, results);
+  }
+
+  function showResults(correctCount, results) {
+    document.getElementById('scoreNum').firstChild.textContent = correctCount;
+    document.getElementById('scoreTotal').textContent = ' / ' + total;
+    const pct = Math.round(correctCount / total * 100);
+    document.getElementById('scoreLabel').textContent = pct + '% de bonnes réponses';
+
+    const fill = document.getElementById('resultsBarFill');
+    fill.style.width = pct + '%';
+    fill.style.background = pct >= 80 ? '#1e8449' : (pct >= 50 ? '#d35400' : '#c0392b');
+
+    // by theme
+    const themeStats = {};
+    results.forEach(r => {
+      if (!themeStats[r.theme]) themeStats[r.theme] = { correct: 0, total: 0 };
+      themeStats[r.theme].total++;
+      if (r.ok) themeStats[r.theme].correct++;
+    });
+
+    const byThemeEl = document.getElementById('byTheme');
+    byThemeEl.innerHTML = '';
+    Object.keys(themeStats).forEach(theme => {
+      const s = themeStats[theme];
+      const row = document.createElement('div');
+      row.className = 'theme-row';
+      row.innerHTML = '<span class="theme-dot" style="background:' + themeColors[theme] + '"></span>' +
+        '<span class="theme-name">' + theme + '</span>' +
+        '<span class="theme-score">' + s.correct + '/' + s.total + '</span>';
+      byThemeEl.appendChild(row);
+    });
+
+    // errors detail
+    const errorsContent = document.getElementById('errorsContent');
+    const errors = results.filter(r => !r.ok);
+    if (errors.length === 0) {
+      errorsContent.innerHTML = '<div class="no-errors">Tout est correct, bravo ! 🎉</div>';
+    } else {
+      errorsContent.innerHTML = '';
+      errors.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'error-item';
+        div.innerHTML = '<div class="q">' + r.text + '</div>' +
+          '<div>Réponse donnée : <span class="given">' + (r.unanswered ? '(non répondu)' : r.given) + '</span>' +
+          (r.expected ? ' — Attendu : <span class="right">' + r.expected + '</span>' : '') + '</div>';
+        errorsContent.appendChild(div);
+      });
+    }
+
+    document.getElementById('resultsOverlay').classList.add('show');
+  }
+
+  async function saveAttempt(correctCount, results) {
+    const attempt = {
+      date: new Date().toISOString(),
+      score: correctCount,
+      total: total,
+      results: results.map(r => ({ id: r.id, theme: r.theme, ok: r.ok, given: r.unanswered ? null : r.given }))
+    };
+    try {
+      let history = [];
+      try {
+        const existing = localStorage.getItem('attempts:ce2-interactif');
+        if (existing) history = JSON.parse(existing);
+      } catch (e) { /* no prior history or corrupted data */ }
+      if (!Array.isArray(history)) history = [];
+      history.push(attempt);
+      // keep last 50 attempts to stay well under size limits
+      if (history.length > 50) history = history.slice(history.length - 50);
+      localStorage.setItem('attempts:ce2-interactif', JSON.stringify(history));
+      renderHistory(history);
+    } catch (e) { /* storage unavailable (private browsing, quota, etc.), ignore silently */ }
+  }
+
+  function formatDate(iso) {
+    const d = new Date(iso);
+    const datePart = d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    const timePart = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    return datePart + ' à ' + timePart;
+  }
+
+  function renderHistory(history) {
+    const section = document.getElementById('historySection');
+    const list = document.getElementById('historyList');
+    if (!history || history.length === 0) {
+      section.style.display = 'none';
+      return;
+    }
+    section.style.display = 'block';
+    list.innerHTML = '';
+    // most recent first
+    const ordered = history.slice().reverse();
+    ordered.forEach((att, idx) => {
+      const pct = Math.round(att.score / att.total * 100);
+      const row = document.createElement('div');
+      row.className = 'history-row';
+      const color = pct >= 80 ? '#1e8449' : (pct >= 50 ? '#d35400' : '#c0392b');
+      row.innerHTML =
+        '<span class="history-date">' + formatDate(att.date) + (idx === 0 ? ' <span class="history-latest">dernière</span>' : '') + '</span>' +
+        '<span class="history-score" style="color:' + color + '">' + att.score + ' / ' + att.total + '</span>';
+      list.appendChild(row);
+    });
+
+    // simple trend: average of last 5 vs overall
+    const last5 = history.slice(-5);
+    const avg5 = Math.round(last5.reduce((s, a) => s + (a.score / a.total * 100), 0) / last5.length);
+    document.getElementById('historySummary').textContent =
+      history.length + ' session' + (history.length > 1 ? 's' : '') + ' enregistrée' + (history.length > 1 ? 's' : '') +
+      ' · moyenne des 5 dernières : ' + avg5 + '%';
+  }
+
+  function loadHistoryOnStart() {
+    try {
+      const existing = localStorage.getItem('attempts:ce2-interactif');
+      if (existing) {
+        const history = JSON.parse(existing);
+        renderHistory(history);
+      }
+    } catch (e) { /* no history yet, or unreadable — that's fine */ }
+  }
+  loadHistoryOnStart();
+
+  document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+    if (!confirm('Effacer tout l\'historique des sessions ? Cette action est définitive.')) return;
+    try {
+      localStorage.removeItem('attempts:ce2-interactif');
+    } catch (e) { /* ignore */ }
+    renderHistory([]);
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', runCheck);
+
+  document.getElementById('closeResultsBtn').addEventListener('click', () => {
+    document.getElementById('resultsOverlay').classList.remove('show');
+  });
+
+  document.getElementById('retryBtn').addEventListener('click', () => {
+    questions.forEach(q => {
+      const input = q.querySelector('.answer-input');
+      input.value = '';
+      input.classList.remove('correct', 'incorrect');
+      q.classList.remove('checked', 'is-incorrect');
+      const icon = q.querySelector('[data-icon="' + q.dataset.id + '"]');
+      if (icon) icon.textContent = '';
+    });
+    updateProgress();
+    document.getElementById('resultsOverlay').classList.remove('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
